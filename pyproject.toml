@@ -1,0 +1,27 @@
+[project]
+name = "flet-blue-plus"
+version = "0.1.0"
+description = "Bluetooth Low Energy (BLE) extension for Flet powered by flutter_blue_plus."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Gemini Neon" }
+]
+keywords = ["flet", "flutter", "bluetooth", "ble", "flutter_blue_plus"]
+dependencies = [
+    "flet>=1.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+license-files = ["LICENSE"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"flutter.flet_blue_plus" = ["**/*"]

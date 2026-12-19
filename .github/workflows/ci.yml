@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build & verification tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build twine
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Check package metadata
+        run: twine check dist/*
+
+      - name: Verify Flutter extension files are bundled in wheel
+        run: |
+          python - << 'EOF'
+          import glob, zipfile
+          wheels = glob.glob("dist/*.whl")
+          assert wheels, "No wheel built"
+          with zipfile.ZipFile(wheels[0]) as zf:
+              names = zf.namelist()
+              required = [
+                  "flet_blue_plus/__init__.py",
+                  "flet_blue_plus/flet_blue_plus.py",
+                  "flutter/flet_blue_plus/pubspec.yaml",
+                  "flutter/flet_blue_plus/flet-extension.toml",
+                  "flutter/flet_blue_plus/lib/flet_blue_plus.dart",
+                  "flutter/flet_blue_plus/lib/src/extension.dart",
+                  "flutter/flet_blue_plus/lib/src/flet_blue_plus.dart",
+              ]
+              missing = [f for f in required if f not in names]
+              assert not missing, f"Missing files in wheel: {missing}"
+              print(f"Verified {len(names)} files in {wheels[0]}")
+          EOF

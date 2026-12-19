@@ -1,0 +1,6 @@
+# Build settings automatically applied by `flet build` to apps installing `flet-blue-plus`.
+# `flutter_blue_plus` is itself a federated Flutter plugin and merges its own native
+# Android/iOS/macOS/Linux platform integrations automatically.
+#
+# App-level Bluetooth permissions (AndroidManifest / Info.plist) should be configured in
+# the app's `pyproject.toml` under `[tool.flet.android.permission]` and `[tool.flet.ios.info]`.

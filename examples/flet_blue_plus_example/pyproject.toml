@@ -1,0 +1,29 @@
+[project]
+name = "flet-blue-plus-example"
+version = "0.1.0"
+description = "Example Flet app demonstrating flet-blue-plus BLE scanner and GATT explorer."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "flet>=1.0.0",
+    "flet-blue-plus @ file:///X:/Flet/flet-blue-plus",
+]
+
+[tool.flet]
+org = "com.example"
+product = "FletBluePlusExample"
+company = "Example"
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.android.permission]
+"android.permission.BLUETOOTH_SCAN" = true
+"android.permission.BLUETOOTH_CONNECT" = true
+"android.permission.ACCESS_FINE_LOCATION" = true
+
+[tool.flet.android.feature]
+"android.hardware.bluetooth_le" = false
+
+[tool.flet.ios.info]
+NSBluetoothAlwaysUsageDescription = "Bu uygulama BLE cihazlarını taramak ve bağlanmak için Bluetooth izni gerektirir."
